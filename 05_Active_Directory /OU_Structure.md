@@ -1,90 +1,77 @@
-Organizational Unit (OU) Structure — SkyHorizon Airlines
+# Users and Security Groups — SkyHorizon Airlines
 
-1. Overview
+## 1. Overview
 
-Organizational Units (OUs) were created in Active Directory to organize employees and computers according to their departments.
+Active Directory user accounts and security groups were created to represent the company's employees and departments.
 
-This structure makes administration easier and supports the application of department-specific security policies.
+Security groups simplify permission management by assigning access rights to groups rather than configuring permissions for every employee individually.
 
-2. Root Organizational Unit
+## 2. Sample User Accounts
 
-The main organizational unit is:
+The following representative accounts were created in the lab:
 
-SkyHorizon_Organization
+| Username | Department | Organizational Unit |
+|---|---|---|
+| sara.hassan | Human Resources | Human_Resources/Users |
+| ahmed.mohamed | Executive Management | Executive_Management/Users |
+| omar.ali | IT & Cybersecurity | IT_Cybersecurity/Users |
+| mariam.hassan | Booking & Customer Service | Booking_Customer_Service/Users |
+| youssef.adel | Finance & Accounting | Finance_Accounting/Users |
+| nour.samir | Flight Operations & Ground Staff | Flight_Operations_Ground_Staff/Users |
+| it.admin | IT & Cybersecurity | IT_Cybersecurity/Users |
+| helpdesk.user | IT & Cybersecurity | IT_Cybersecurity/Users |
 
-All department OUs and the Security Groups OU are organized under this root OU.
+These accounts represent a sample of the company's approximately 150 employees.
 
-3. Departmental Organizational Units
+## 3. Security Groups
 
-The following six department OUs were created:
+The following Global Security Groups were created:
 
-1- IT_Cybersecurity
+| Group Name | Purpose |
+|---|---|
+| GG_Executive_Management | Executive department employees |
+| GG_IT_Employees | General IT department employees |
+| GG_IT_Admins | Designated IT administrative account |
+| GG_Helpdesk | Helpdesk support account |
+| GG_Booking_Employees | Booking department employees |
+| GG_HR_Employees | Human Resources employees |
+| GG_Finance_Employees | Finance department employees |
+| GG_Operations_Employees | Flight Operations and Ground Staff employees |
 
-2- Booking_Customer_Service
+## 4. Group Membership
 
-3- Finance_Accounting
+The intended group membership is:
 
-4- Flight_Operations_Ground_Staff
+| User Account | Security Group |
+|---|---|
+| sara.hassan | GG_HR_Employees |
+| ahmed.mohamed | GG_Executive_Management |
+| omar.ali | GG_IT_Employees |
+| mariam.hassan | GG_Booking_Employees |
+| youssef.adel | GG_Finance_Employees |
+| nour.samir | GG_Operations_Employees |
+| it.admin | GG_IT_Admins |
+| helpdesk.user | GG_Helpdesk |
 
-5- Human_Resources
+## 5. Administrative Security
 
-6- Executive_Management
+Separate groups were created for IT administration and helpdesk support.
 
+The IT administrative group is kept separate from the general IT employee group to support the principle of least privilege.
 
-4. OU Substructure
+The helpdesk group is intended for limited support tasks rather than unrestricted domain administration.
 
-Each department OU contains two child OUs:
+## 6. Security Benefits
 
-Users — stores employee user accounts.
+- Centralized employee account management.
+- Department-based group organization.
+- Easier permission assignment.
+- Reduced need for individual permission configuration.
+- Better separation of administrative responsibilities.
+- Support for least-privilege access control.
 
-Computers — intended to store department computers.
+## 7. Implementation Notes
 
-A separate OU named Security_Groups was created under SkyHorizon_Organization to organize security groups.
+The lab uses representative accounts rather than creating all 150 employee accounts.
 
-5. Directory Hierarchy
-
-The implemented structure is represented below:
-
-SkyHorizon_Organization
-│
-├── IT_Cybersecurity
-│   ├── Users
-│   └── Computers
-│
-├── Booking_Customer_Service
-│   ├── Users
-│   └── Computers
-│
-├── Finance_Accounting
-│   ├── Users
-│   └── Computers
-│
-├── Flight_Operations_Ground_Staff
-│   ├── Users
-│   └── Computers
-│
-├── Human_Resources
-│   ├── Users
-│   └── Computers
-│
-├── Executive_Management
-│   ├── Users
-│   └── Computers
-│
-└── Security_Groups
-
-6. Benefits of the Structure
-
-- Clear separation between departments.
-
-- Easier user and computer management.
-
-- Better organization of security groups.
-
-- Supports applying Group Policy Objects to specific organizational units.
-
-- Provides a scalable structure for the company's approximately 150 employees.
-
-7. Implementation Status
-
-The root OU, six departmental OUs, their Users and Computers child OUs, and the Security_Groups OU were created in the Active Directory environment.
+Group membership and group placement should be verified in Active Directory before treating this documentation as final.
