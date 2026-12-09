@@ -1,77 +1,81 @@
-# Users and Security Groups — SkyHorizon Airlines
+# Organizational Unit (OU) Structure — SkyHorizon Airlines
 
 ## 1. Overview
 
-Active Directory user accounts and security groups were created to represent the company's employees and departments.
+Organizational Units (OUs) were created in Active Directory to organize employees and computers according to their departments.
 
-Security groups simplify permission management by assigning access rights to groups rather than configuring permissions for every employee individually.
+This structure makes administration easier and supports the application of department-specific security policies.
 
-## 2. Sample User Accounts
+## 2. Root Organizational Unit
 
-The following representative accounts were created in the lab:
+The main organizational unit is:
 
-| Username | Department | Organizational Unit |
-|---|---|---|
-| sara.hassan | Human Resources | Human_Resources/Users |
-| ahmed.mohamed | Executive Management | Executive_Management/Users |
-| omar.ali | IT & Cybersecurity | IT_Cybersecurity/Users |
-| mariam.hassan | Booking & Customer Service | Booking_Customer_Service/Users |
-| youssef.adel | Finance & Accounting | Finance_Accounting/Users |
-| nour.samir | Flight Operations & Ground Staff | Flight_Operations_Ground_Staff/Users |
-| it.admin | IT & Cybersecurity | IT_Cybersecurity/Users |
-| helpdesk.user | IT & Cybersecurity | IT_Cybersecurity/Users |
+`SkyHorizon_Organization`
 
-These accounts represent a sample of the company's approximately 150 employees.
+All department OUs and the Security Groups OU are organized under this root OU.
 
-## 3. Security Groups
+## 3. Departmental Organizational Units
 
-The following Global Security Groups were created:
+The following six department OUs were created:
 
-| Group Name | Purpose |
-|---|---|
-| GG_Executive_Management | Executive department employees |
-| GG_IT_Employees | General IT department employees |
-| GG_IT_Admins | Designated IT administrative account |
-| GG_Helpdesk | Helpdesk support account |
-| GG_Booking_Employees | Booking department employees |
-| GG_HR_Employees | Human Resources employees |
-| GG_Finance_Employees | Finance department employees |
-| GG_Operations_Employees | Flight Operations and Ground Staff employees |
+1. `IT_Cybersecurity`
+2. `Booking_Customer_Service`
+3. `Finance_Accounting`
+4. `Flight_Operations_Ground_Staff`
+5. `Human_Resources`
+6. `Executive_Management`
 
-## 4. Group Membership
+## 4. OU Substructure
 
-The intended group membership is:
+Each department OU contains two child OUs:
 
-| User Account | Security Group |
-|---|---|
-| sara.hassan | GG_HR_Employees |
-| ahmed.mohamed | GG_Executive_Management |
-| omar.ali | GG_IT_Employees |
-| mariam.hassan | GG_Booking_Employees |
-| youssef.adel | GG_Finance_Employees |
-| nour.samir | GG_Operations_Employees |
-| it.admin | GG_IT_Admins |
-| helpdesk.user | GG_Helpdesk |
+- `Users` — stores employee user accounts.
+- `Computers` — intended to store department computers.
 
-## 5. Administrative Security
+A separate OU named `Security_Groups` was created under `SkyHorizon_Organization` to organize security groups.
 
-Separate groups were created for IT administration and helpdesk support.
+## 5. Directory Hierarchy
 
-The IT administrative group is kept separate from the general IT employee group to support the principle of least privilege.
+The implemented structure is represented below:
 
-The helpdesk group is intended for limited support tasks rather than unrestricted domain administration.
+```text
+SkyHorizon_Organization
+│
+├── IT_Cybersecurity
+│   ├── Users
+│   └── Computers
+│
+├── Booking_Customer_Service
+│   ├── Users
+│   └── Computers
+│
+├── Finance_Accounting
+│   ├── Users
+│   └── Computers
+│
+├── Flight_Operations_Ground_Staff
+│   ├── Users
+│   └── Computers
+│
+├── Human_Resources
+│   ├── Users
+│   └── Computers
+│
+├── Executive_Management
+│   ├── Users
+│   └── Computers
+│
+└── Security_Groups
+```
 
-## 6. Security Benefits
+## 6. Benefits of the Structure
 
-- Centralized employee account management.
-- Department-based group organization.
-- Easier permission assignment.
-- Reduced need for individual permission configuration.
-- Better separation of administrative responsibilities.
-- Support for least-privilege access control.
+- Clear separation between departments.
+- Easier user and computer management.
+- Better organization of security groups.
+- Supports applying Group Policy Objects to specific organizational units.
+- Provides a scalable structure for the company's approximately 150 employees.
 
-## 7. Implementation Notes
+## 7. Implementation Status
 
-The lab uses representative accounts rather than creating all 150 employee accounts.
-
-Group membership and group placement should be verified in Active Directory before treating this documentation as final.
+The root OU, six departmental OUs, their Users and Computers child OUs, and the Security_Groups OU were created in the Active Directory environment.
