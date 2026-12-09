@@ -1,7 +1,6 @@
 # Departments & Organizational Structure
 
 ## 1. Department Breakdown
-
 SkyHorizon Airlines consists of **6 core departments** with a total of **150 employees** within the Corporate IT scope:
 
 | # | Department | Headcount | Primary Functions & Responsibilities |
@@ -15,21 +14,6 @@ SkyHorizon Airlines consists of **6 core departments** with a total of **150 emp
 | **Total** | **6 Departments** | **150** | |
 
 ## 2. Organization Chart
+Below is the hierarchical structure of SkyHorizon Airlines:
 
-Below is the hierarchical structure of SkyHorizon Airlines. *(To export as `Organization_Chart.png`, copy the Mermaid code below into [mermaid.live](https://mermaid.live/) and download as PNG).*
-
-```mermaid
-graph TD
-    CEO[Executive Management<br/>5 Employees] --> IT[IT & Cybersecurity<br/>15 Employees]
-    CEO --> HR[Human Resources<br/>15 Employees]
-    CEO --> FIN[Finance & Accounting<br/>20 Employees]
-    CEO --> OPS[Flight Operations & Ground Staff<br/>45 Employees]
-    CEO --> BKG[Booking & Customer Service<br/>50 Employees]
-
-    IT --> IT1[System & AD Admins]
-    IT --> IT2[Security & Helpdesk]
-    BKG --> BKG1[Reservation Agents]
-    BKG --> BKG2[Customer Support]
-    OPS --> OPS1[Flight Scheduling]
-    OPS --> OPS2[Ground Operations]
-```
+![Organization Chart](Organization_Chart.png)
