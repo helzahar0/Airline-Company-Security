@@ -100,7 +100,7 @@ A positive test confirmed that `hr.user1` still opens the HR folder and is denie
 
 - The labs are small (a few sample users, dummy data) and do not represent a production airline.
 - Attack 2 was tested with local accounts and groups on a file server; the equivalent AD groups (`GG_*`) are documented in `05_Active_Directory/`.
-- What was tested for the GPOs and AD folder permissions, and with what result, is stated in `05_Active_Directory/Security_Validation.md`; anything not listed there was configured but not tested.
+-The lockout policy and the departmental folder permissions were tested and corrected as described in 05_Active_Directory/Security_Validation.md; the screen lock and firewall GPOs are configured but were not tested on a client.
 - Several mitigations (for example MFA, WAF, EDR, BitLocker) are recommendations in the mitigation matrix and were not implemented in the lab.
 - In Attack 2, the connection to a share was still accepted for a user outside the share-level permissions, while file access was blocked by NTFS; the cause is recorded as an open observation.
 
